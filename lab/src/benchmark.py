@@ -107,7 +107,7 @@ def main() -> None:
         ("Standard benchmark", "conversations.json"),
         ("Long-Context Stress benchmark", "advanced_long_context.json"),
     )
-    for title, filename in suites:
+    for index, (title, filename) in enumerate(suites):
         conversations = load_conversations(config.data_dir / filename)
         with TemporaryDirectory(prefix="day18-memory-") as state_dir:
             baseline_config = replace(config, state_dir=Path(state_dir) / "baseline", live_mode=False)
@@ -118,9 +118,10 @@ def main() -> None:
                 run_agent_benchmark("Advanced", AdvancedAgent(advanced_config, force_offline=True), conversations,
                                     advanced_config),
             ]
+        if index:
+            print()
         print(f"## {title}\n")
         print(format_rows(rows))
-        print()
 
 
 if __name__ == "__main__":

@@ -66,22 +66,32 @@ Bốn test cá nhân kiểm tra các hành vi sau.
 
 So khớp chuỗi có thể cho điểm cao dù câu trả lời đồng thời chứa fact cũ. Test correction vì vậy kiểm tra cả sự vắng mặt của giá trị lỗi. Quality là phép đo heuristic trên các câu recall. Estimator ký tự chỉ dùng để so sánh lượng ngữ cảnh và không đo tokenizer, độ trễ hay hóa đơn của dịch vụ LLM. [Test cá nhân](../../lab/tests/student/test_agents.py) · [Log core 27/27](../../lab/results/pytest-core.txt) · [Log cá nhân 4/4](../../lab/results/pytest-student.txt)
 
-## Bonus và tự đánh giá
+## Tự kiểm chứng của người nộp
 
-Tự đối chiếu theo rubric bắt buộc đạt 100/100 về phạm vi triển khai và bằng chứng. Điểm chính thức do người chấm xác định qua kiểm tra code, báo cáo và phần giải thích.
+Các kết quả phía trên dùng làm mốc đối chiếu. Bảng dưới đây dành cho kết quả người nộp trực tiếp quan sát được.
 
-| Tiêu chí | Điểm tự đối chiếu | Bằng chứng |
+| Việc thực hiện | Nội dung ghi lại sau khi làm | Trạng thái |
+| --- | --- | --- |
+| Chạy lại checker, toàn bộ test và hai lượt benchmark bằng các lệnh ở đầu báo cáo | Commit đã chạy, số test đạt, kết quả checker và hai lượt benchmark có trùng nhau hay không | Chưa có xác nhận của người nộp |
+| Tự thử một ca đính chính với dữ kiện mới ngoài dataset | Chọn hai địa danh mới, dạy nơi ở cũ rồi đính chính. Mở User.md và hỏi lại bằng một Advanced instance mới, cùng thư mục state nhưng khác thread. Ghi giá trị còn trong hồ sơ và câu trả lời nhận được | Chưa có xác nhận của người nộp |
+| Tự đọc và giải thích đường đi của một lượt reply và một lần compact | Chỉ ra nơi cập nhật hồ sơ, nơi cộng token user hiện tại và điều kiện tăng compactions. Giải thích vì sao hai cột token có thể thay đổi theo hai hướng khác nhau | Chưa có xác nhận của người nộp |
+
+## Bonus và đối chiếu rubric
+
+Bảng dưới tổng hợp bằng chứng kỹ thuật theo từng mục rubric. Điểm chính thức do người chấm xác định, gồm việc kiểm tra phần người nộp tự thực hiện và giải thích.
+
+| Tiêu chí | Điểm tối đa | Bằng chứng |
 | --- | ---: | --- |
-| C1 | 5/5 | Estimator dùng chung và test chuỗi trống, Unicode, văn bản dài |
-| C2 | 10/10 | CRUD, đo byte, tách hồ sơ và kiểm tra đường dẫn |
-| C3 | 15/15 | Bảo toàn recent, kế thừa summary và giảm prompt ở Stress |
-| C4 | 10/10 | Baseline nhớ trong thread, có hai bộ đếm và không tạo hồ sơ |
-| C5 | 15/15 | Advanced nhớ lại qua instance mới và tính cả ba lớp ngữ cảnh |
-| C6 | 10/10 | Đính chính, lọc nhiễu và tách user khi trùng thread ID |
-| C7 | 10/10 | Đủ sáu chỉ số, có công thức recall và quality |
-| C8 | 10/10 | Recall ngay sau conversation, thread riêng và state sạch |
-| C9 | 5/5 | Bốn test cá nhân với assertion hành vi |
-| C10 | 10/10 | Hai bảng, phân tích, log thật và commit tái hiện |
+| C1 | 5 | Estimator dùng chung và test chuỗi trống, Unicode, văn bản dài |
+| C2 | 10 | CRUD, đo byte, tách hồ sơ và kiểm tra đường dẫn |
+| C3 | 15 | Bảo toàn recent, kế thừa summary và giảm prompt ở Stress |
+| C4 | 10 | Baseline nhớ trong thread, có hai bộ đếm và không tạo hồ sơ |
+| C5 | 15 | Advanced nhớ lại qua instance mới và tính cả ba lớp ngữ cảnh |
+| C6 | 10 | Đính chính, lọc nhiễu và tách user khi trùng thread ID |
+| C7 | 10 | Đủ sáu chỉ số, có công thức recall và quality |
+| C8 | 10 | Recall ngay sau conversation, thread riêng và state sạch |
+| C9 | 5 | Bốn test cá nhân với assertion hành vi |
+| C10 | 10 | Hai bảng, phân tích, log thật và commit tái hiện |
 
 Bonus 0/10. Phạm vi thực hiện là bài bắt buộc chạy offline. B1 (confidence threshold), B2 (memory decay) và B3 (live mode) đều chưa thực hiện.
 
